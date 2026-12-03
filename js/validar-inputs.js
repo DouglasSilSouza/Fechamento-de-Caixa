@@ -1,132 +1,198 @@
-const containerCalculos = document.querySelector("#info-container"),
-  containerValidator = document.querySelector("#confirmacao-dados"),
-  buttonConfirmation = containerValidator.querySelector("#btn-insert"),
-  buttonEditValues = document.querySelector("#edit-values");
+export const STORAGE_KEYS = {
+  PRICES: "fechamentoCaixaValores",
+  DRAFT: "fechamentoCaixaRascunho",
+};
 
-let objValores = {};
+export const SIZE_ITEMS = ["pp", "p", "m", "g", "gg"];
+export const ALL_PRICE_ITEMS = [...SIZE_ITEMS, "copos"];
 
-const validarDados = () => {
-  let message = [];
+const ITEM_LABELS = {
+  pp: "PP",
+  p: "P",
+  m: "M",
+  g: "G",
+  gg: "GG",
+  copos: "Copos",
+};
 
-  let camposVazios = [];
+export const formatCurrency = (value) => {
+  const safeValue = Number.isFinite(value) ? value : 0;
+  return `R$ ${safeValue.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+};
 
-  objValores = {};
+export const parseCurrency = (rawValue) => {
+  if (typeof rawValue === "number") {
+    return Number.isFinite(rawValue) ? rawValue : null;
+  }
 
-  const formInputs = containerValidator.querySelectorAll("table tbody tr td.input");
-  
-  formInputs.forEach((container) => {
-    const campoInput = container.querySelector("input");
+  const digits = String(rawValue ?? "").replace(/\D/g, "");
+  if (!digits) {
+    return null;
+  }
 
-    if (!campoInput) {
+  return parseInt(digits, 10) / 100;
+};
+
+export const attachCurrencyMask = (input) => {
+  if (!input) return;
+
+  input.addEventListener("input", () => {
+    const parsed = parseCurrency(input.value);
+    input.value = parsed === null || parsed === 0 && input.value.replace(/\D/g, "") === ""
+      ? ""
+      : formatCurrency(parsed);
+  });
+};
+
+export const getSavedPrices = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.PRICES);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+    const values = parsed?.objValores;
+    if (!values || typeof values !== "object") return null;
+
+    return values;
+  } catch {
+    return null;
+  }
+};
+
+const savePrices = (objValores) => {
+  const payload = {
+    timestamp: Date.now(),
+    objValores,
+  };
+  localStorage.setItem(STORAGE_KEYS.PRICES, JSON.stringify(payload));
+};
+
+const showAlert = (title, text, icon = "error") => {
+  if (window.Swal) {
+    window.Swal.fire({
+      title,
+      text,
+      icon,
+      confirmButtonText: "OK",
+    });
+  } else {
+    window.alert(`${title}\n${text}`);
+  }
+};
+
+const containerCalculos = document.querySelector("#info-container");
+const containerValidator = document.querySelector("#confirmacao-dados");
+const buttonConfirmation = containerValidator?.querySelector("#btn-insert");
+const buttonCancelEdit = containerValidator?.querySelector("#btn-cancel-edit");
+const buttonEditValues = document.querySelector("#edit-values");
+const priceInputs = containerValidator?.querySelectorAll(".input-table") ?? [];
+
+const populatePriceInputs = (prices) => {
+  priceInputs.forEach((input) => {
+    const key = input.dataset.item;
+    const value = prices?.[key];
+    input.value = Number.isFinite(value) && value > 0 ? formatCurrency(value) : "";
+  });
+};
+
+const validatePriceForm = () => {
+  const objValores = {};
+  const emptyItems = [];
+  const invalidZeroItems = [];
+
+  priceInputs.forEach((input) => {
+    const key = input.dataset.item;
+    const label = ITEM_LABELS[key] ?? key.toUpperCase();
+    const numericValue = parseCurrency(input.value);
+
+    if (numericValue === null) {
+      emptyItems.push(label);
       return;
     }
-    const nameCampo = campoInput.parentNode.parentNode.querySelector(".title").textContent;
 
-    const formatValue = campoInput.value.replace("R$", "").replace(",", ".").trim();
-
-    const salvarObjeto = (valurInputs) => {
-      objValores[nameCampo.toLowerCase()] = parseFloat(valurInputs);
+    if (numericValue <= 0) {
+      invalidZeroItems.push(label);
+      return;
     }
 
-    
-    if (formatValue === undefined || formatValue.trim() === "") {
-      camposVazios.push(nameCampo);
-    } else {
-      salvarObjeto(formatValue);
-    }
-
+    objValores[key] = Math.round(numericValue * 100) / 100;
   });
 
-  function verificarCampos(campos) {
-    if (campos.includes("Copos") && campos.length === 1) {
-      return true
-    } else if (!campos.includes("Copos") && campos.length === 5) {
-      return true
-    } else if (!campos.includes("Copos") && campos.length === 0) {
-      return true
-    }
+  if (invalidZeroItems.length > 0) {
+    return {
+      validado: false,
+      objValores: {},
+      message: `Os valores informados devem ser maiores que R$ 0,00: ${invalidZeroItems.join(", ")}.`,
+    };
   }
 
-  let validado = false;
-  validado = verificarCampos(camposVazios);
+  const hasSizesCount = SIZE_ITEMS.filter((k) => Number.isFinite(objValores[k])).length;
+  const hasCopos = Number.isFinite(objValores.copos);
 
-  if (!validado && camposVazios.length > 0) {
-    const messageCampoVazio = `Preencha o(s) seguinte(s) campo(s): ${camposVazios.join(", ")}`;
-    message.push(messageCampoVazio);
+  // Aceita: todos os tamanhos (com ou sem Copos) OU somente Copos
+  const onlyCopos = hasCopos && hasSizesCount === 0;
+  const allSizes = hasSizesCount === SIZE_ITEMS.length;
+
+  if (!onlyCopos && !allSizes) {
+    return {
+      validado: false,
+      objValores: {},
+      message: `Preencha todos os tamanhos (PP, P, M, G, GG) ou apenas Copos. Faltando: ${emptyItems.join(", ")}.`,
+    };
   }
 
-  return { validado, message };
+  return { validado: true, objValores, message: "" };
 };
 
-const pressBtn = () => {
-  containerCalculos.classList.add("hide");
-  buttonConfirmation.addEventListener("click", () => {
-    const validar = validarDados();
-    if (validar.validado) {
-      containerCalculos.classList.remove("hide");
-      containerValidator.classList.add("hide");
-      location.reload();
-      salvarDadosNaSessao();
-    } else {
-      Swal.fire({
-        title: "OPS...",
-        text: validar.message.join("\n"),
-        icon: "error",
-        confirmButtonText: "OK",
-      });
+const showCalculatorView = () => {
+  containerValidator?.classList.add("hide");
+  containerCalculos?.classList.remove("hide");
+};
+
+const showPriceEditorView = (allowCancel) => {
+  const currentPrices = getSavedPrices();
+  populatePriceInputs(currentPrices);
+  buttonCancelEdit?.classList.toggle("hide", !allowCancel);
+  containerCalculos?.classList.add("hide");
+  containerValidator?.classList.remove("hide");
+};
+
+const initPriceConfig = () => {
+  priceInputs.forEach(attachCurrencyMask);
+
+  const savedPrices = getSavedPrices();
+  if (savedPrices) {
+    showCalculatorView();
+  } else {
+    showPriceEditorView(false);
+  }
+
+  buttonConfirmation?.addEventListener("click", () => {
+    const result = validatePriceForm();
+    if (!result.validado) {
+      showAlert("Atenção", result.message, "error");
+      return;
     }
+
+    savePrices(result.objValores);
+    showCalculatorView();
+    window.dispatchEvent(
+      new CustomEvent("valoresAtualizados", { detail: result.objValores })
+    );
   });
-};
 
-const salvarDadosNaSessao = () => {
-  const timestamp = new Date().getTime();
-  const dadosComTimestamp = { timestamp, objValores };
-  sessionStorage.setItem("objValores", JSON.stringify(dadosComTimestamp));
-};
+  buttonEditValues?.addEventListener("click", () => {
+    showPriceEditorView(Boolean(getSavedPrices()));
+  });
 
-const obterDadosDaSessao = () => {
-  const dadosComTimestamp = sessionStorage.getItem("objValores");
-
-  if (dadosComTimestamp) {
-    const { timestamp, dados } = JSON.parse(dadosComTimestamp);
-    const tempoAtual = new Date().getTime();
-    const tempoExpiracao = 5 * 60 * 60 * 1000; // 5 horas em milissegundos
-
-    // Verifica se os dados estão dentro do tempo de validade
-    if (tempoAtual - timestamp < tempoExpiracao) {
-      return dados;
-    } else {
-      // Dados expirados, remove da sessão
-      sessionStorage.removeItem("objValores");
-    }
-  }
-
-  return null; // Retorna null se não houver dados ou se estiverem expirados
-};
-
-const editValues = () => {
-  if (containerCalculos.classList.contains("hide")) {
-    buttonEditValues.parentElement.classList.add("hide")
-  }
-  buttonEditValues.addEventListener("click", () => {
-    if (sessionStorage.getItem("objValores")) {
-      sessionStorage.removeItem("objValores");
-
-      containerCalculos.classList.add("hide");
-      containerValidator.classList.remove("hide");
-      pressBtn();
-      location.reload();
+  buttonCancelEdit?.addEventListener("click", () => {
+    if (getSavedPrices()) {
+      showCalculatorView();
     }
   });
 };
 
-if (sessionStorage.getItem("objValores")) {
-  containerCalculos.classList.remove("hide");
-  containerValidator.classList.add("hide");
-} else {
-  pressBtn();
-  containerCalculos.classList.add("hide");
-  containerValidator.classList.remove("hide");
-}
-
-editValues();
+initPriceConfig();

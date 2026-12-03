@@ -1,205 +1,620 @@
 <!DOCTYPE html>
-<html lang="pt-Br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fechamento de Caixa</title>
-    <!-- Importações -->    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Bootstrap & Icons & SweetAlert2 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+
     <!-- Do projeto -->
     <link rel="stylesheet" href="./css/styles.css" />
-    <script type="module" src="./js/validar-inputs.js" defer></script>
-    <script type="module" src="./js/calculos-relatorios.js" defer></script>
+    <script type="module" src="./js/validar-inputs.js"></script>
+    <script type="module" src="./js/calculos-relatorios.js"></script>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-    <link rel="manifest" href="./favicon/site.webmanifest">
-    <link rel="mask-icon" href="./favicon/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
-
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png" />
+    <link rel="manifest" href="./favicon/site.webmanifest" />
+    <link rel="mask-icon" href="./favicon/safari-pinned-tab.svg" color="#5bbad5" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#0f172a" />
   </head>
   <body>
-    <header>
-      <h1>Fechamento de Caixa</h1>
-      <h3>Atente-se aos dados informados e confirme após o calculo.</h3>
-    </header>
-    <main class="main-container">
-      <h5>
-        Coloque as informações atentamente abaixo sem cifrão somente os valores.
-      </h5>
-      <p><button id="edit-values" class="btn btn-success">Clique aqui</button> para editar os valores.</p>
-      <div id="confirmacao-dados">
-        <h3>Olá</h3>
-        <h5>Insira abaixo os valores corretos dos seguintes itens:</h5>
-        <div class="table-responsive">
-            <table class="table table-striped table-hover table-borderless">
-                <thead class="table-light">
-                    <th colspan="2">Valores</th>
-                </thead>
-                <tbody class="table-group-divider">
-                    <tr>
-                        <td class="title">PP</td>
-                        <td class="input"><input type="text" class="form-control input-table" placeholder="Digite o valor do tamanho PP"></td>
-                    <tr>
-                        <td class="title">P</td>
-                        <td class="input"><input type="text" class="form-control input-table" placeholder="Digite o valor do tamanho P"></td>
-                    </tr>
-                    <tr>
-                        <td class="title">M</td>
-                        <td class="input"><input type="text" class="form-control input-table" placeholder="Digite o valor do tamanho M"></td>
-                    </tr>
-                    <tr>
-                        <td class="title">G</td>
-                        <td class="input"><input type="text" class="form-control input-table" placeholder="Digite o valor do tamanho G"></td>
-                    </tr>
-                        <td class="title">GG</td>
-                        <td class="input"><input type="text" class="form-control input-table" placeholder="Digite o valor do tamanho GG"></td>
-                    </tr>
-                    </tr>
-                        <td class="title">Copos</td>
-                        <td class="input"><input type="text" class="form-control input-table" placeholder="Digite o valor do Copo"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <button id="btn-insert" class="btn btn-primary">Inserir</button>
-    </div>
-      <div id="info-container">
-        <div class="info-titles">
-          <ul>
-            <li></li>
-            <li><p>Itens adquirido</p></li>
-            <li><p>Itens Vendidos</p></li>
-            <li><p>Itens Restantes</p></li>
-            <li><p>Sub-Total</p></li>
-          </ul>
-        </div>
-        <div class="info-indice">
-          <ul>
-            <li class="pulseiras">
-              <p>Pulseiras</p>
-              <span>
-                <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="A quantiadade de restante das Pulseiras deve coincidir com a quantidades de items restantes">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16">
-                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
-                    <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
-                  </svg>
-                </button>
-              </span>
-            </li>
-            <br />
-            <br />
-            <li class="pp">
-              <p>PP</p>
-              <span>
-                <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                <input type="text" class="form-control item-subtotal" disabled placeholder="Subtotal"/>
-              </span>
-            </li>
-            <li class="p">
-              <p>P</p>
-              <span>
-                <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                <input type="text" class="form-control item-subtotal" disabled placeholder="Subtotal"/>
-              </span>
-            </li>
-            <li class="m">
-              <p>M</p>
-              <span>
-                <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                <input type="text" class="form-control item-subtotal" disabled placeholder="Subtotal"/>
-              </span>
-            </li>
-            <li class="g">
-              <p>G</p>
-              <span>
-                <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                <input type="text" class="form-control item-subtotal" disabled placeholder="Subtotal"/>
-              </span>
-            </li>
-            <li class="gg">
-                <p>GG</p>
-                <span>
-                  <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                  <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                  <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                  <input type="text" class="form-control item-subtotal" disabled placeholder="Subtotal"/>
-                </span>
-              </li>
-              <li class="Subtotal">
-                  <p>SubTotais dos Items</p>
-                  <span>
-                    <input type="number" id="item-restante-subtotal" class="form-control" disabled placeholder="Restante"/>
-                    <input type="text" id="valores-subtotal" class="form-control" disabled placeholder="Subtotal"/>
-                  </span>
-                  <div id="igualrestante" class="invalid-feedback text-center fs-5 hide">A quantidade de Itens restantes não é igual a quantidade de pulseiras entregues.</div>
-              </li>
-              <li class="copos">
-                <p>Copos</p>
-                <span>
-                  <input type="number" min="0" class="form-control item-adquirido" placeholder="Adquirido"/>
-                  <input type="number" min="0" class="form-control item-vendido" placeholder="Vendido"/>
-                  <input type="number" min="0" class="form-control item-restante" disabled placeholder="Restante"/>
-                  <input type="text" class="form-control item-subtotal" disabled placeholder="Subtotal"/>
-                </span>
-              </li>
-          </ul>
-        </div>
-        <div class="finally">
-          <div class="info-metodo-pagamento">
-            <ul>
-              <li class="card-credit">
-                <label class="form-label" for="card-credit">Cartão de Crédito</label>
-                <input type="number" min="0" class="form-control" id="card-credit" placeholder="Coloque o valor aqui"/>
-              </li>
-              <li class="card-debit">
-                <label class="form-label" for="card-debit">Cartão de Débito</label>
-                <input type="number" min="0" class="form-control" id="card-debit" placeholder="Coloque o valor aqui"/>
-              </li>
-              <li class="pix">
-                <label class="form-label" for="pix">PIX</label>
-                <input type="number" min="0" class="form-control" id="pix" placeholder="Coloque o valor aqui"/>
-              </li>
-            </ul>
+    <div class="app-wrapper">
+      <header class="app-header shadow-sm">
+        <div class="header-content">
+          <div>
+            <span class="badge-pill-title">
+              <i class="bi bi-cash-coin me-1"></i> Controle Operacional
+            </span>
+            <h1>Fechamento de Caixa</h1>
+            <p class="subtitle mb-0">
+              Atente-se aos dados informados e confira os totais após o cálculo.
+            </p>
           </div>
-          <div id="total">Total:<span>R$ 0,00</span></div>
+          <div class="header-meta text-md-end">
+            <span class="meta-label">Data do movimento</span>
+            <strong id="current-date" class="meta-value">--/--/----</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container shadow-sm">
+        <!-- Seção 1: Configuração dos preços unitários -->
+        <section id="confirmacao-dados" aria-labelledby="titulo-precos">
+          <div class="section-heading text-center mb-3">
+            <h2 id="titulo-precos" class="h4 fw-bold mb-1">Configuração de Preços Unitários</h2>
+            <p class="text-muted mb-0">
+              Insira abaixo os valores corretos dos itens (pode preencher apenas os tamanhos PP–GG, apenas Copos ou todos).
+            </p>
+          </div>
+
+          <div class="table-responsive price-table-wrapper">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col" class="text-center">Item</th>
+                  <th scope="col">Valor Unitário</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="title">PP</td>
+                  <td class="input">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control input-table"
+                      data-item="pp"
+                      placeholder="R$ 0,00"
+                      aria-label="Valor unitário do tamanho PP"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="title">P</td>
+                  <td class="input">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control input-table"
+                      data-item="p"
+                      placeholder="R$ 0,00"
+                      aria-label="Valor unitário do tamanho P"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="title">M</td>
+                  <td class="input">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control input-table"
+                      data-item="m"
+                      placeholder="R$ 0,00"
+                      aria-label="Valor unitário do tamanho M"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="title">G</td>
+                  <td class="input">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control input-table"
+                      data-item="g"
+                      placeholder="R$ 0,00"
+                      aria-label="Valor unitário do tamanho G"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="title">GG</td>
+                  <td class="input">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control input-table"
+                      data-item="gg"
+                      placeholder="R$ 0,00"
+                      aria-label="Valor unitário do tamanho GG"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td class="title">Copos</td>
+                  <td class="input">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control input-table"
+                      data-item="copos"
+                      placeholder="R$ 0,00"
+                      aria-label="Valor unitário do Copo"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+            <button id="btn-insert" type="button" class="btn btn-primary px-4">
+              <i class="bi bi-check2-circle me-1"></i> Salvar Valores
+            </button>
+            <button id="btn-cancel-edit" type="button" class="btn btn-outline-secondary px-4 hide">
+              Cancelar
+            </button>
+          </div>
+        </section>
+
+        <!-- Seção 2: Conferência de Estoque e Fechamento -->
+        <section id="info-container" class="hide" aria-label="Planilha de Fechamento">
+          <div class="toolbar no-print">
+            <p class="toolbar-hint mb-0">
+              <i class="bi bi-info-circle me-1"></i>
+              Informe as quantidades adquiridas e vendidas. Os cálculos e conferências são atualizados em tempo real.
+            </p>
+            <div class="toolbar-actions">
+              <button id="edit-values" type="button" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-pencil-square me-1"></i> Editar Valores
+              </button>
+              <button id="btn-clear" type="button" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-trash3 me-1"></i> Limpar Fechamento
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid de Itens -->
+          <div class="items-card">
+            <div class="items-grid-header">
+              <div>Item</div>
+              <div>Preço Unit.</div>
+              <div>Adquiridos</div>
+              <div>Vendidos</div>
+              <div>Restantes</div>
+              <div>Subtotal</div>
+            </div>
+
+            <div class="items-grid-body">
+              <!-- Pulseiras -->
+              <div class="item-row item-pulseiras" data-item="pulseiras">
+                <div class="item-name">
+                  <span>Pulseiras</span>
+                  <button
+                    type="button"
+                    class="btn btn-link btn-tooltip p-0 no-print"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="right"
+                    data-bs-title="A quantidade de Pulseiras vendidas deve coincidir com a soma de itens vendidos dos tamanhos PP, P, M, G e GG."
+                    aria-label="Regra de conferência das pulseiras"
+                  >
+                    <i class="bi bi-info-circle-fill"></i>
+                  </button>
+                </div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    class="form-control item-adquirido"
+                    placeholder="0"
+                    aria-label="Pulseiras adquiridas"
+                  />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    class="form-control item-vendido"
+                    placeholder="0"
+                    aria-label="Pulseiras vendidas"
+                  />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input
+                    type="number"
+                    class="form-control item-restante"
+                    disabled
+                    placeholder="0"
+                    aria-label="Pulseiras restantes"
+                  />
+                </div>
+                <div class="item-field item-subtotal-placeholder" data-label="Subtotal">
+                  <span class="text-muted small">Controle de qtd.</span>
+                </div>
+              </div>
+
+              <!-- Tamanhos PP a GG -->
+              <div class="item-row" data-item="pp">
+                <div class="item-name"><span>PP</span></div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input type="number" min="0" step="1" class="form-control item-adquirido" placeholder="0" aria-label="PP adquiridos" />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input type="number" min="0" step="1" class="form-control item-vendido" placeholder="0" aria-label="PP vendidos" />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input type="number" class="form-control item-restante" disabled placeholder="0" aria-label="PP restantes" />
+                </div>
+                <div class="item-field" data-label="Subtotal">
+                  <input type="text" class="form-control item-subtotal" disabled placeholder="R$ 0,00" aria-label="Subtotal PP" />
+                </div>
+              </div>
+
+              <div class="item-row" data-item="p">
+                <div class="item-name"><span>P</span></div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input type="number" min="0" step="1" class="form-control item-adquirido" placeholder="0" aria-label="P adquiridos" />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input type="number" min="0" step="1" class="form-control item-vendido" placeholder="0" aria-label="P vendidos" />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input type="number" class="form-control item-restante" disabled placeholder="0" aria-label="P restantes" />
+                </div>
+                <div class="item-field" data-label="Subtotal">
+                  <input type="text" class="form-control item-subtotal" disabled placeholder="R$ 0,00" aria-label="Subtotal P" />
+                </div>
+              </div>
+
+              <div class="item-row" data-item="m">
+                <div class="item-name"><span>M</span></div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input type="number" min="0" step="1" class="form-control item-adquirido" placeholder="0" aria-label="M adquiridos" />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input type="number" min="0" step="1" class="form-control item-vendido" placeholder="0" aria-label="M vendidos" />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input type="number" class="form-control item-restante" disabled placeholder="0" aria-label="M restantes" />
+                </div>
+                <div class="item-field" data-label="Subtotal">
+                  <input type="text" class="form-control item-subtotal" disabled placeholder="R$ 0,00" aria-label="Subtotal M" />
+                </div>
+              </div>
+
+              <div class="item-row" data-item="g">
+                <div class="item-name"><span>G</span></div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input type="number" min="0" step="1" class="form-control item-adquirido" placeholder="0" aria-label="G adquiridos" />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input type="number" min="0" step="1" class="form-control item-vendido" placeholder="0" aria-label="G vendidos" />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input type="number" class="form-control item-restante" disabled placeholder="0" aria-label="G restantes" />
+                </div>
+                <div class="item-field" data-label="Subtotal">
+                  <input type="text" class="form-control item-subtotal" disabled placeholder="R$ 0,00" aria-label="Subtotal G" />
+                </div>
+              </div>
+
+              <div class="item-row" data-item="gg">
+                <div class="item-name"><span>GG</span></div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input type="number" min="0" step="1" class="form-control item-adquirido" placeholder="0" aria-label="GG adquiridos" />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input type="number" min="0" step="1" class="form-control item-vendido" placeholder="0" aria-label="GG vendidos" />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input type="number" class="form-control item-restante" disabled placeholder="0" aria-label="GG restantes" />
+                </div>
+                <div class="item-field" data-label="Subtotal">
+                  <input type="text" class="form-control item-subtotal" disabled placeholder="R$ 0,00" aria-label="Subtotal GG" />
+                </div>
+              </div>
+
+              <!-- Subtotal Tamanhos -->
+              <div class="item-row item-subtotal-row">
+                <div class="item-name"><span>Subtotal Tamanhos (PP–GG)</span></div>
+                <div class="item-unit-price d-none d-md-block"></div>
+                <div class="item-field d-none d-md-block"></div>
+                <div class="item-field" data-label="Total Vendidos (PP–GG)">
+                  <input
+                    type="number"
+                    id="qtd-vendidos-tamanhos"
+                    class="form-control fw-semibold"
+                    disabled
+                    placeholder="0"
+                    aria-label="Total de tamanhos vendidos"
+                  />
+                </div>
+                <div class="item-field" data-label="Total Restantes (PP–GG)">
+                  <input
+                    type="number"
+                    id="item-restante-subtotal"
+                    class="form-control fw-semibold"
+                    disabled
+                    placeholder="0"
+                    aria-label="Total de tamanhos restantes"
+                  />
+                </div>
+                <div class="item-field" data-label="Subtotal (PP–GG)">
+                  <input
+                    type="text"
+                    id="valores-subtotal"
+                    class="form-control fw-bold"
+                    disabled
+                    placeholder="R$ 0,00"
+                    aria-label="Subtotal financeiro dos tamanhos"
+                  />
+                </div>
+              </div>
+
+              <!-- Status da conferência Pulseiras x Vendidos PP-GG -->
+              <div id="status-pulseiras" class="status-banner status-neutral" role="status" aria-live="polite">
+                <i class="bi bi-dash-circle"></i>
+                <span>Informe as quantidades vendidas de Pulseiras e dos tamanhos PP–GG para conferir.</span>
+              </div>
+
+              <!-- Copos -->
+              <div class="item-row item-copos" data-item="copos">
+                <div class="item-name"><span>Copos</span></div>
+                <div class="item-unit-price" data-label="Preço Unit.">—</div>
+                <div class="item-field" data-label="Adquiridos">
+                  <input type="number" min="0" step="1" class="form-control item-adquirido" placeholder="0" aria-label="Copos adquiridos" />
+                </div>
+                <div class="item-field" data-label="Vendidos">
+                  <input type="number" min="0" step="1" class="form-control item-vendido" placeholder="0" aria-label="Copos vendidos" />
+                </div>
+                <div class="item-field" data-label="Restantes">
+                  <input type="number" class="form-control item-restante" disabled placeholder="0" aria-label="Copos restantes" />
+                </div>
+                <div class="item-field" data-label="Subtotal">
+                  <input type="text" class="form-control item-subtotal" disabled placeholder="R$ 0,00" aria-label="Subtotal Copos" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seção 3: Pagamentos, Conferência Financeira e Relatórios -->
+          <div class="finally mt-4">
+            <div class="payment-section">
+              <div class="payment-header mb-3">
+                <h3 class="h6 fw-bold text-uppercase text-muted mb-0">
+                  <i class="bi bi-credit-card me-1"></i> Formas de Pagamento Recebidas
+                </h3>
+                <button id="btn-open-calc" type="button" class="btn btn-sm btn-outline-primary no-print">
+                  <i class="bi bi-calculator me-1"></i> Somar recebimentos
+                </button>
+              </div>
+              <div class="payment-grid">
+                <div class="payment-field">
+                  <label class="form-label" for="card-credit">Cartão de Crédito</label>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control payment-input"
+                      id="card-credit"
+                      placeholder="R$ 0,00"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary btn-calc-field no-print"
+                      data-calc-target="credit"
+                      title="Somar valores no Cartão de Crédito"
+                      aria-label="Somar valores no Cartão de Crédito"
+                    >
+                      <i class="bi bi-calculator"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="payment-field">
+                  <label class="form-label" for="card-debit">Cartão de Débito</label>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control payment-input"
+                      id="card-debit"
+                      placeholder="R$ 0,00"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary btn-calc-field no-print"
+                      data-calc-target="debit"
+                      title="Somar valores no Cartão de Débito"
+                      aria-label="Somar valores no Cartão de Débito"
+                    >
+                      <i class="bi bi-calculator"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="payment-field">
+                  <label class="form-label" for="pix">PIX</label>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control payment-input"
+                      id="pix"
+                      placeholder="R$ 0,00"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary btn-calc-field no-print"
+                      data-calc-target="pix"
+                      title="Somar valores no PIX"
+                      aria-label="Somar valores no PIX"
+                    >
+                      <i class="bi bi-calculator"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="payment-field">
+                  <label class="form-label" for="cash">Dinheiro (Voucher)</label>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      class="form-control payment-input"
+                      id="cash"
+                      placeholder="R$ 0,00"
+                    />
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary btn-calc-field no-print"
+                      data-calc-target="cash"
+                      title="Somar valores em Dinheiro (Voucher)"
+                      aria-label="Somar valores em Dinheiro (Voucher)"
+                    >
+                      <i class="bi bi-calculator"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-row">
+                <span>Total Vendido</span>
+                <strong id="total-vendido">R$ 0,00</strong>
+              </div>
+              <div class="summary-row">
+                <span>Total Recebido (Pagamentos)</span>
+                <strong id="total-recebido">R$ 0,00</strong>
+              </div>
+              <hr class="my-2" />
+              <div id="status-caixa" class="cash-status cash-neutral" role="status" aria-live="polite">
+                <span class="cash-status-label">Diferença</span>
+                <strong id="diferenca-caixa">R$ 0,00</strong>
+                <small id="status-caixa-texto" class="d-block mt-1">Aguardando lançamento de vendas e pagamentos.</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sugestão de Ajuste Automático -->
+          <div id="sugestao-ajuste" class="suggestion-card no-print hide mt-3" aria-live="polite"></div>
+
+          <!-- Ações de Relatório -->
+          <div class="report-actions no-print mt-4">
+            <button id="btn-copy-whatsapp" type="button" class="btn btn-success">
+              <i class="bi bi-whatsapp me-1"></i> Copiar resumo para WhatsApp
+            </button>
+            <button id="btn-print" type="button" class="btn btn-outline-dark">
+              <i class="bi bi-printer me-1"></i> Imprimir / Salvar PDF
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal: Calculadora de Recebimentos -->
+    <div
+      class="modal fade no-print"
+      id="calc-modal"
+      tabindex="-1"
+      aria-labelledby="calc-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="calc-modal-title">
+              <i class="bi bi-calculator me-2 text-primary"></i>Calculadora de Recebimentos
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="calc-method-tabs mb-3" role="tablist" aria-label="Forma de pagamento">
+              <button type="button" class="btn btn-sm btn-outline-secondary active" data-calc-method="credit">
+                Crédito
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-calc-method="debit">
+                Débito
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-calc-method="pix">
+                PIX
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-calc-method="cash">
+                Dinheiro (Voucher)
+              </button>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center bg-light rounded px-3 py-2 mb-3 small">
+              <span class="text-muted">Valor atual no campo:</span>
+              <strong id="calc-current-field-value">R$ 0,00</strong>
+            </div>
+
+            <div class="mb-3">
+              <label for="calc-expression" class="form-label fw-semibold small mb-1">
+                Digite os valores separados por + ou -
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="calc-expression"
+                  placeholder="Ex: 15 + 10 + 120 + 30"
+                  autocomplete="off"
+                />
+                <button type="button" id="calc-add-btn" class="btn btn-primary">
+                  <i class="bi bi-plus-lg me-1"></i>Adicionar
+                </button>
+              </div>
+              <div id="calc-expression-preview" class="form-text mt-1">
+                Pressione Enter ou clique em Adicionar para incluir na lista.
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-semibold text-muted">Parcelas lançadas</span>
+              <button type="button" id="calc-clear-list" class="btn btn-link btn-sm text-danger p-0 text-decoration-none">
+                Limpar lista
+              </button>
+            </div>
+
+            <div id="calc-tape" class="calc-tape mb-3"></div>
+
+            <div class="calc-total-box">
+              <span>Total calculado</span>
+              <strong id="calc-total">R$ 0,00</strong>
+            </div>
+          </div>
+          <div class="modal-footer flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Fechar
+            </button>
+            <button type="button" id="calc-add-to-field" class="btn btn-outline-primary hide">
+              <i class="bi bi-plus-circle me-1"></i>Somar ao atual
+            </button>
+            <button type="button" id="calc-apply-field" class="btn btn-success">
+              <i class="bi bi-check2-circle me-1"></i>Aplicar no campo
+            </button>
+          </div>
         </div>
       </div>
-    </main>
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
-    <script>
-      $(document).ready(function(){
-          $('.input-table').mask('R$ 00,00');
-          // Função para aplicar a máscara com base no tipo selecionado
-  
-          // Evento de mudança no select
-          $('#documento').change(function(){
-              // Obtém o valor selecionado
-              var tipoSelecionado = $(this).val();
-  
-              // Chama a função para aplicar a máscara
-              aplicarMascara(tipoSelecionado);
-          });
-      });
-  </script>
+    </div>
   </body>
 </html>

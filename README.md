@@ -1,43 +1,30 @@
 # Fechamento de Caixa
 
-Este projeto tem como objetivo facilitar e automatizar o processo de fechamento de caixa, proporcionando controle, segurança e praticidade para estabelecimentos comerciais.
+Aplicação web estática para controle e conferência de fechamento de caixa de eventos/baladas (controle de pulseiras, tamanhos PP–GG, copos e conciliação de pagamentos).
 
 ## Funcionalidades
 
-- Registro de entradas e saídas
-- Cálculo automático do saldo final
-- Relatórios detalhados do caixa
-- Histórico de movimentações
-- Interface amigável para o usuário
+- **Configuração de Preços Unitários**: permite cadastrar valores para `PP`, `P`, `M`, `G`, `GG` e `Copos` (ou apenas tamanhos / apenas copos), com máscara monetária sem limite de valor e persistência no navegador (`localStorage`).
+- **Controle de Estoque e Vendas em Tempo Real**: calcula automaticamente quantidades restantes e subtotais por item, impedindo vendas maiores que o estoque adquirido.
+- **Conferência de Pulseiras**: valida em tempo real se a quantidade de **Pulseiras vendidas** coincide com a soma de **itens vendidos de PP, P, M, G e GG** (Copos ficam à parte).
+- **Conciliação Financeira**: soma os recebimentos em **Cartão de Crédito**, **Cartão de Débito**, **PIX** e **Dinheiro** e compara com o **Total Vendido**, indicando fechamento exato, sobra ou falta.
+- **Exportação de Relatório**:
+  - Cópia de resumo formatado para envio no **WhatsApp**
+  - Impressão ou exportação em **PDF** com layout dedicado (`@media print`)
 
 ## Tecnologias Utilizadas
 
-- **JavaScript**
-- **React**
+- **HTML5** e **CSS3** (layout responsivo em CSS Grid)
+- **JavaScript (ES Modules)** sem dependência de jQuery
+- **Bootstrap 5.3** e **Bootstrap Icons**
+- **SweetAlert2**
 
-## Como usar
+## Como executar localmente
 
-1. Clone o repositório:
-    ```bash
-    git clone https://github.com/DouglasSilSouza/Fechamento-de-Caixa.git
-    ```
-2. Instale as dependências:
-    ```bash
-    npm install
-    ```
-3. Execute o projeto:
-    ```bash
-    npm start
-    ```
+Como o projeto utiliza módulos ES (`<script type="module">`), abra-o por um servidor HTTP local (por exemplo, Live Server no VS Code ou Python):
 
-## Contribuição
+```bash
+python -m http.server 8000
+```
 
-Sinta-se à vontade para abrir issues e pull requests. Toda contribuição é bem-vinda!
-
-## Licença
-
-Este projeto está sob a licença [especificar licença, ex: MIT]. Veja o arquivo LICENSE para mais detalhes.
-
----
-
-> Projeto desenvolvido por [DouglasSilSouza](https://github.com/DouglasSilSouza)
+Depois, acesse `http://localhost:8000` no navegador.
